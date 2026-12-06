@@ -1459,3 +1459,67 @@
   .vc-carta-acciones { width: 100%; justify-content: flex-end; }
   .vc-carta-plato .vc-tarjeta-peticion-wrap { padding-left: 10px; }
 }
+
+/* ── Ingreso por QR: pregunta de personas ── */
+.vc-header-solo { justify-content: center; }
+
+.vc-personas {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+}
+.vc-personas .vc-estado-titulo { margin: 6px 0 0; }
+
+.vc-personas-input {
+  width: 100%;
+  max-width: 220px;
+  padding: 14px;
+  text-align: center;
+  font-size: 1.3rem;
+  background: #0a0c0e;
+  border: 1px solid rgba(0, 217, 255, 0.35);
+  border-radius: 12px;
+  color: #fff;
+  outline: none;
+}
+.vc-personas-input:focus {
+  border-color: #00d9ff;
+  box-shadow: 0 0 0 3px rgba(0, 217, 255, 0.15);
+}
+
+.vc-vacio-icon i { color: #00d9ff; }
+
+/* ── Celulares ── */
+@media (max-width: 600px) {
+  .vc-container {
+    padding: 14px 12px 90px;
+    background-attachment: scroll;
+  }
+
+  .vc-header {
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 14px;
+    padding-bottom: 14px;
+  }
+  .vc-header-center { order: 3; flex-basis: 100%; }
+  .vc-logo { font-size: 1.35rem; }
+  .vc-menu-dia-label { font-size: 0.72rem; letter-spacing: 2px; }
+
+  .vc-sonido-toggle { margin-bottom: 16px; }
+
+  .vc-carta { margin-bottom: 24px; border-radius: 14px; }
+  .vc-carta-titulo { font-size: 1.15rem; gap: 10px; }
+  .vc-carta-nombre { font-size: 0.92rem; }
+  .vc-carta-precio { font-size: 0.95rem; }
+  .vc-grid { grid-template-columns: 1fr; }
+
+  .vc-estado-card { padding: 28px 16px; margin: 12px auto; }
+  .vc-estado-titulo { font-size: 1.1rem; }
+
+  .vc-fab-carrito { bottom: 18px; right: 18px; }
+  .vc-pedido { padding: 16px; }
+  .vc-cierre { padding: 0 4px 30px; }
+  .vc-vacio { padding: 60px 12px; }
+}
