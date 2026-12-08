@@ -1,0 +1,81 @@
+{
+  "id": "353fd5ea-d9b7-4465-9e5b-eb81ed2701da",
+  "version": "2.0",
+  "name": "LogicLab_selenium",
+  "url": "http://158.23.60.61",
+  "tests": [{
+    "id": "0f042be3-ca13-4f60-acb7-909e10b22c42",
+    "name": "SEL-01 Login solo personal",
+    "commands": [{
+      "id": "40c7cb6e-e97d-4856-b182-18e38eb5b05e",
+      "comment": "",
+      "command": "open",
+      "target": "/login",
+      "targets": [],
+      "value": ""
+    }, {
+      "id": "85079d62-f7fe-402a-81fd-eba35649b96c",
+      "comment": "",
+      "command": "assertText",
+      "target": "css=h2.login-title-staff",
+      "targets": [],
+      "value": "Inicio de Sesión"
+    }, {
+      "id": "5b1032b8-fe9c-4191-82e2-56ef9dc0e438",
+      "comment": "",
+      "command": "assertElementNotPresent",
+      "target": "css=select",
+      "targets": [],
+      "value": ""
+    }, {
+      "id": "92e6abbb-4828-4283-87fe-a7b6c5f53efc",
+      "comment": "",
+      "command": "assertElementPresent",
+      "target": "xpath=//p[contains(.,'¿Eres cliente?')]",
+      "targets": [],
+      "value": ""
+    }]
+  }, {
+    "id": "6482eabc-b75c-4f4f-98ef-90e5f10c0ec3",
+    "name": "SEL-02 Vista cliente sin QR",
+    "commands": [{
+      "id": "39c6166e-2667-48c6-a636-506388c5d8aa",
+      "comment": "",
+      "command": "open",
+      "target": "/vistacliente",
+      "targets": [],
+      "value": ""
+    }, {
+      "id": "6dda6c18-f561-4b37-8d0f-8cafa51d4d72",
+      "comment": "",
+      "command": "waitForElementVisible",
+      "target": "css=.vc-vacio p",
+      "targets": [],
+      "value": "10000"
+    }, {
+      "id": "183c8fe6-e176-4417-86c0-c78725cd6c26",
+      "comment": "",
+      "command": "assertText",
+      "target": "css=.vc-vacio p",
+      "targets": [],
+      "value": "Escanea el código QR de tu mesa"
+    }, {
+      "id": "7d775587-6212-47ee-a2fc-91ccd2afc6ab",
+      "comment": "",
+      "command": "assertElementNotPresent",
+      "target": "css=.vc-personas-input",
+      "targets": [],
+      "value": ""
+    }]
+  }],
+  "suites": [{
+    "id": "5cf0e66c-3a4f-4195-836c-b7a6eb38c261",
+    "name": "Default Suite",
+    "persistSession": false,
+    "parallel": false,
+    "timeout": 300,
+    "tests": ["0f042be3-ca13-4f60-acb7-909e10b22c42"]
+  }],
+  "urls": ["http://158.23.60.61/"],
+  "plugins": []
+}

@@ -1,0 +1,251 @@
+{
+  "id": "353fd5ea-d9b7-4465-9e5b-eb81ed2701da",
+  "version": "2.0",
+  "name": "LogicLab_selenium",
+  "url": "http://158.23.60.61",
+  "tests": [{
+    "id": "0f042be3-ca13-4f60-acb7-909e10b22c42",
+    "name": "SEL-01 Login solo personal",
+    "commands": [{
+      "id": "40c7cb6e-e97d-4856-b182-18e38eb5b05e",
+      "comment": "",
+      "command": "open",
+      "target": "/login",
+      "targets": [],
+      "value": ""
+    }, {
+      "id": "85079d62-f7fe-402a-81fd-eba35649b96c",
+      "comment": "",
+      "command": "assertText",
+      "target": "css=h2.login-title-staff",
+      "targets": [],
+      "value": "Inicio de Sesión"
+    }, {
+      "id": "5b1032b8-fe9c-4191-82e2-56ef9dc0e438",
+      "comment": "",
+      "command": "assertElementNotPresent",
+      "target": "css=select",
+      "targets": [],
+      "value": ""
+    }, {
+      "id": "92e6abbb-4828-4283-87fe-a7b6c5f53efc",
+      "comment": "",
+      "command": "assertElementPresent",
+      "target": "xpath=//p[contains(.,'¿Eres cliente?')]",
+      "targets": [],
+      "value": ""
+    }]
+  }, {
+    "id": "6482eabc-b75c-4f4f-98ef-90e5f10c0ec3",
+    "name": "SEL-02 Vista cliente sin QR",
+    "commands": [{
+      "id": "39c6166e-2667-48c6-a636-506388c5d8aa",
+      "comment": "",
+      "command": "open",
+      "target": "/vistacliente",
+      "targets": [],
+      "value": ""
+    }, {
+      "id": "6dda6c18-f561-4b37-8d0f-8cafa51d4d72",
+      "comment": "",
+      "command": "waitForText",
+      "target": "css=.vc-vacio p",
+      "targets": [],
+      "value": "Escanea el código QR de tu mesa"
+    }, {
+      "id": "183c8fe6-e176-4417-86c0-c78725cd6c26",
+      "comment": "",
+      "command": "assertText",
+      "target": "css=.vc-vacio p",
+      "targets": [],
+      "value": "Escanea el código QR de tu mesa"
+    }, {
+      "id": "7d775587-6212-47ee-a2fc-91ccd2afc6ab",
+      "comment": "",
+      "command": "assertElementNotPresent",
+      "target": "css=.vc-personas-input",
+      "targets": [],
+      "value": ""
+    }]
+  }, {
+    "id": "fc2216b1-3537-42cc-beaa-984a0f8fbc76",
+    "name": "SEL-03 Token QR invalido",
+    "commands": [{
+      "id": "d5be1249-255c-4c25-b259-68745be50fa6",
+      "comment": "",
+      "command": "open",
+      "target": "/vistacliente?mesa=token-invalido-123",
+      "targets": [],
+      "value": ""
+    }, {
+      "id": "28677035-2bb8-43c0-ba08-3d3b3a0c7b78",
+      "comment": "",
+      "command": "waitForText",
+      "target": "css=.vc-vacio p",
+      "targets": [],
+      "value": "Escanea el código QR de tu mesa"
+    }, {
+      "id": "01222b77-68fc-453c-a785-6a90d2a709ec",
+      "comment": "",
+      "command": "assertText",
+      "target": "css=.vc-vacio p",
+      "targets": [],
+      "value": "Escanea el código QR de tu mesa"
+    }, {
+      "id": "5f2ffe44-dd61-4245-bf54-2c611389a2cb",
+      "comment": "",
+      "command": "assertElementNotPresent",
+      "target": "css=.vc-personas-input",
+      "targets": [],
+      "value": ""
+    }]
+  }, {
+    "id": "4f11e4ab-15a5-4163-8918-64b6a959f625",
+    "name": "SEL-04 Ocupar mesa con QR",
+    "commands": [{
+      "id": "c2b9720f-2e03-41ba-b8ce-e887eb6d7237",
+      "comment": "",
+      "command": "open",
+      "target": "/vistacliente?mesa=43d4c4a1-aa5e-11f1-8add-e073e7dde353 ",
+      "targets": [],
+      "value": ""
+    }, {
+      "id": "8bdb161d-846d-4f5a-a1c5-d89264ab1e2c",
+      "comment": "",
+      "command": "waitForElementVisible",
+      "target": "css=.vc-personas-input",
+      "targets": [],
+      "value": "10000"
+    }, {
+      "id": "ef2d213a-7b3c-4bd8-beb2-a07edc30b9a1",
+      "comment": "",
+      "command": "type",
+      "target": "css=.vc-personas-input",
+      "targets": [],
+      "value": "3"
+    }, {
+      "id": "9336b3b4-fe68-490f-952e-9523b052759c",
+      "comment": "",
+      "command": "click",
+      "target": "xpath=//button[contains(.,'Ver menú y ordenar')]",
+      "targets": [],
+      "value": ""
+    }, {
+      "id": "329c6c3b-27d9-4c8b-b445-d7f614bfb950",
+      "comment": "",
+      "command": "waitForElementNotPresent",
+      "target": "css=.vc-personas-input",
+      "targets": [],
+      "value": "10000"
+    }, {
+      "id": "fe12c645-1b14-45f8-878e-a81815bf2f55",
+      "comment": "",
+      "command": "assertText",
+      "target": "css=.vc-badge-mesa",
+      "targets": [],
+      "value": "Mesa #3"
+    }, {
+      "id": "7ba2536e-2a79-4a65-a317-7696ee0fd887",
+      "comment": "",
+      "command": "assertElementPresent",
+      "target": "xpath=//button[contains(translate(., 'salir', 'SALIR'), 'SALIR')]",
+      "targets": [],
+      "value": ""
+    }]
+  }, {
+    "id": "bb9d0cfd-3df5-4ab8-a4b0-3b9944eb681b",
+    "name": "SEL-05 Reingreso mesa ocupada",
+    "commands": [{
+      "id": "068d57b4-52a4-4c0d-9c25-520c5867ed44",
+      "comment": "",
+      "command": "open",
+      "target": "/vistacliente?mesa=43d4c4a1-aa5e-11f1-8add-e073e7dde353 ",
+      "targets": [],
+      "value": ""
+    }, {
+      "id": "c4e51714-75cc-42b4-a965-6a2a326fff70",
+      "comment": "",
+      "command": "waitForElementVisible",
+      "target": "css=.vc-badge-mesa",
+      "targets": [],
+      "value": "10000"
+    }, {
+      "id": "1582fe6f-5aca-466e-994b-3e057c07f51c",
+      "comment": "",
+      "command": "assertElementNotPresent",
+      "target": "css=.vc-personas-input",
+      "targets": [],
+      "value": "3"
+    }, {
+      "id": "5de5c3db-f9e4-4a89-a85d-f3fce32befd9",
+      "comment": "",
+      "command": "assertText",
+      "target": "css=.vc-badge-mesa",
+      "targets": [],
+      "value": "Mesa #3"
+    }, {
+      "id": "c6180c16-240b-434c-985f-a7055988ea3b",
+      "comment": "",
+      "command": "assertElementPresent",
+      "target": "xpath=//button[contains(translate(., 'salir', 'SALIR'), 'SALIR')]",
+      "targets": [],
+      "value": ""
+    }]
+  }, {
+    "id": "cd5b6abb-03f4-44ee-93fe-477fd3868ba8",
+    "name": "SEL-06 Salir libera la mesa",
+    "commands": [{
+      "id": "b607d1db-3402-4f07-ae60-a32eaa06eaa3",
+      "comment": "",
+      "command": "open",
+      "target": "/vistacliente?mesa=43d4c4a1-aa5e-11f1-8add-e073e7dde353 ",
+      "targets": [],
+      "value": ""
+    }, {
+      "id": "9a363279-6c25-4dc7-ae07-8b071b002a98",
+      "comment": "",
+      "command": "waitForElementVisible",
+      "target": "css=.vc-badge-mesa",
+      "targets": [],
+      "value": "10000"
+    }, {
+      "id": "c5bb8670-58e6-403c-8d64-4ebf763d8c0e",
+      "comment": "",
+      "command": "click",
+      "target": "xpath=//button[contains(translate(., 'salir', 'SALIR'), 'SALIR')]",
+      "targets": [],
+      "value": ""
+    }, {
+      "id": "78d43528-d5a9-42e5-9de3-3f8e9deb9e2f",
+      "comment": "",
+      "command": "waitForElementVisible",
+      "target": "css=.vc-vacio p",
+      "targets": [],
+      "value": "10000"
+    }, {
+      "id": "e55f55c1-68c6-4e6a-b9c6-17dc52a9582e",
+      "comment": "",
+      "command": "assertText",
+      "target": "css=.vc-vacio p",
+      "targets": [],
+      "value": "¡Gracias por tu visita!"
+    }, {
+      "id": "f71124d3-bd86-4bf3-b1fc-d54fdf694b9e",
+      "comment": "",
+      "command": "assertElementNotPresent",
+      "target": "css=.vc-badge-mesa",
+      "targets": [],
+      "value": ""
+    }]
+  }],
+  "suites": [{
+    "id": "5cf0e66c-3a4f-4195-836c-b7a6eb38c261",
+    "name": "Default Suite",
+    "persistSession": false,
+    "parallel": false,
+    "timeout": 300,
+    "tests": ["0f042be3-ca13-4f60-acb7-909e10b22c42"]
+  }],
+  "urls": ["http://158.23.60.61/", "http://44.217.81.12/"],
+  "plugins": []
+}
