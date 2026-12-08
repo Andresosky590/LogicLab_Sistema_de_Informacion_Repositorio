@@ -1,6 +1,6 @@
 import { useEffect, useState, useRef } from "react";
 import axios from "axios";
-import { useNavigate, useLocation } from "react-router-dom";
+import { useLocation } from "react-router-dom";
 import "../../Hojas_de_Estilo/Cliente.css";
 import "../App.css";
 import {
@@ -92,8 +92,13 @@ const FilaCarta = ({
 };
 
 function VistaCliente() {
-  const navigate = useNavigate();
   const location = useLocation();
+
+  // "cargando" | "personas" | "lista" | "sin-qr" | "cerrada"
+  const [estadoIngreso, setEstadoIngreso] = useState("cargando");
+  const [mesaPorOcupar, setMesaPorOcupar] = useState(null);
+  const [personas, setPersonas] = useState("");
+  const [ocupandoMesa, setOcupandoMesa] = useState(false);
 
   const [menuDelDia, setMenuDelDia] = useState([]);
   // Secciones del menú (corriente, comida rápida, bebidas...) en el orden del admin
@@ -287,23 +292,25 @@ function VistaCliente() {
   const cerrarSesionCliente = async () => {
     try {
       if (idMesaActiva) {
-        await axios.put(
-          `${API}/api/mesas/estado/${idMesaActiva}`,
-          {
-            estado: "disponible",
-          }
-        );
+        await axios.put(`${API}/api/mesas/estado/${idMesaActiva}`, {
+          estado: "disponible",
+        });
       }
     } catch (error) {
-      console.error(
-        "Error al liberar la mesa:",
-        error
-      );
+      console.error("Error al liberar la mesa:", error);
     } finally {
       localStorage.removeItem("mesaSeleccionada");
+      localStorage.removeItem("personasMesa");
       localStorage.removeItem("idMesero");
 
-      navigate("/login");
+      setPedidoActivo(null);
+      setPedidoRecienEntregado(null);
+      setCarrito([]);
+      setMesaActiva("");
+      setIdMesaActiva(null);
+
+      // El login es solo del personal: al cliente se le muestra una despedida.
+      setEstadoIngreso("cerrada");
     }
   };
 
@@ -413,6 +420,43 @@ function VistaCliente() {
     }
   };
 
+    // Deja la mesa lista para pedir y arranca la consulta de su pedido.
+  const activarMesa = (mesa) => {
+    const numero = String(mesa.Numero_mesa);
+    setMesaActiva(numero);
+    setIdMesaActiva(mesa.id_Mesas);
+    localStorage.setItem("mesaSeleccionada", numero);
+    setEstadoIngreso("lista");
+    setTimeout(() => verificarPedidoMesa(numero), 300);
+  };
+
+  // Mesa libre: se marca ocupada con la cantidad de personas (la usan las alertas del mesero).
+  const confirmarPersonas = async (e) => {
+    e.preventDefault();
+
+    const cantidad = Number(personas);
+    if (!Number.isInteger(cantidad) || cantidad < 1 || cantidad > 20) {
+      alert("Indica cuántas personas hay en la mesa (entre 1 y 20).");
+      return;
+    }
+
+    setOcupandoMesa(true);
+    try {
+      await axios.put(`${API}/api/mesas/estado/${mesaPorOcupar.id_Mesas}`, {
+        estado: "ocupada",
+        personas: cantidad,
+      });
+      localStorage.setItem("personasMesa", String(cantidad));
+      activarMesa(mesaPorOcupar);
+      setMesaPorOcupar(null);
+    } catch (error) {
+      console.error("Error al ocupar la mesa:", error);
+      alert("No se pudo asignar la mesa. Intenta de nuevo o pide ayuda al mesero.");
+    } finally {
+      setOcupandoMesa(false);
+    }
+  };
+
   /*
    * =========================================================
    * CARGA INICIAL
@@ -443,19 +487,9 @@ function VistaCliente() {
      * desde la app — HU15), y si no hay o no es válido, por la mesa
      * guardada de una selección manual anterior (flujo de siempre).
      */
+    // Resuelve la mesa SOLO por el token del QR (?mesa=<token>).
     const resolverMesa = async () => {
-      /*
-       * BUGFIX: esta vista es una sola ruta ("/vistacliente") para
-       * cualquier mesa — React Router NO desmonta el componente al
-       * pasar de ?mesa=tokenA a ?mesa=tokenB (misma ruta, solo
-       * cambia el query string), así que sin este reset seguía
-       * mostrando el pedido/carrito de la mesa anterior hasta que
-       * se recargaba la página a mano.
-       *
-       * Se limpia ANTES de resolver el token nuevo para no dejar ver
-       * ni un instante los datos de la mesa vieja mientras se
-       * resuelve la nueva.
-       */
+      // React Router no desmonta el componente al cambiar de token: limpiar todo.
       setPedidoActivo(null);
       setCarrito([]);
       setCantidades({});
@@ -463,76 +497,31 @@ function VistaCliente() {
       setPlatoAbierto(null);
       setMesaActiva("");
       setIdMesaActiva(null);
+      setMesaPorOcupar(null);
+      setPersonas("");
+      setEstadoIngreso("cargando");
 
-      const tokenQr = new URLSearchParams(
-        window.location.search
-      ).get("mesa");
+      const tokenQr = new URLSearchParams(window.location.search).get("mesa");
 
-      if (tokenQr) {
-        try {
-          const res = await axios.get(
-            `${API}/api/mesas/qr/${tokenQr}`
-          );
-
-          const mesa = res.data;
-
-          setMesaActiva(String(mesa.Numero_mesa));
-          setIdMesaActiva(mesa.id_Mesas);
-
-          localStorage.setItem(
-            "mesaSeleccionada",
-            String(mesa.Numero_mesa)
-          );
-
-          setTimeout(() => {
-            verificarPedidoMesa(
-              String(mesa.Numero_mesa)
-            );
-          }, 300);
-
-          return;
-        } catch (error) {
-          /*
-           * QR inválido/desactivado (por ejemplo, se regeneró y este
-           * es el impreso viejo): seguimos con el flujo manual de
-           * abajo en vez de dejar al cliente sin poder pedir.
-           */
-          console.error(
-            "Código QR no válido, se usa selección manual:",
-            error
-          );
-        }
+      if (!tokenQr) {
+        setEstadoIngreso("sin-qr");
+        return;
       }
 
-      const mesaGuardada =
-        localStorage.getItem("mesaSeleccionada");
+      try {
+        const res = await axios.get(`${API}/api/mesas/qr/${tokenQr}`);
+        const mesa = res.data;
 
-      if (mesaGuardada) {
-        setMesaActiva(mesaGuardada);
-
-        axios
-          .get(`${API}/api/mesas/listar`)
-          .then((res) => {
-            const mesa = res.data.find(
-              (m) =>
-                String(m.Numero_mesa) ===
-                String(mesaGuardada)
-            );
-
-            if (mesa) {
-              setIdMesaActiva(mesa.id_Mesas);
-            }
-          })
-          .catch((error) => {
-            console.error(
-              "Error cargando id de mesa:",
-              error
-            );
-          });
-
-        setTimeout(() => {
-          verificarPedidoMesa(mesaGuardada);
-        }, 300);
+        // Mesa ya ocupada = alguien de la misma mesa (otro celular o recargó): entra directo.
+        if (String(mesa.Estado).toLowerCase() === "ocupada") {
+          activarMesa(mesa);
+        } else {
+          setMesaPorOcupar(mesa);
+          setEstadoIngreso("personas");
+        }
+      } catch (error) {
+        console.error("Código QR no válido:", error);
+        setEstadoIngreso("sin-qr");
       }
     };
 
@@ -787,7 +776,7 @@ function VistaCliente() {
 
     if (!idMesaActiva) {
       alert(
-        "No se pudo identificar la mesa. Vuelve al inicio y selecciona la mesa nuevamente."
+        "No se pudo identificar la mesa. Escanea de nuevo el código QR de tu mesa."
       );
       return;
     }
@@ -1540,6 +1529,67 @@ function VistaCliente() {
         }
       }
     };
+
+      if (estadoIngreso !== "lista") {
+    return (
+      <div className="vc-container">
+        <header className="vc-header vc-header-solo">
+          <div className="vc-header-center">
+            <h1 className="vc-logo">Restaurante Mangata</h1>
+            <p className="vc-menu-dia-label">Menú del Día</p>
+          </div>
+        </header>
+
+        {estadoIngreso === "cargando" && (
+          <div className="vc-vacio">
+            <p>Cargando tu mesa...</p>
+          </div>
+        )}
+
+        {estadoIngreso === "sin-qr" && (
+          <div className="vc-vacio">
+            <div className="vc-vacio-icon"><i className="bi bi-qr-code-scan"></i></div>
+            <p>Escanea el código QR de tu mesa</p>
+            <span>
+              Lo encuentras sobre la mesa. Con la cámara de tu celular se abre
+              el menú del día y puedes pedir sin instalar nada.
+            </span>
+          </div>
+        )}
+
+        {estadoIngreso === "cerrada" && (
+          <div className="vc-vacio">
+            <div className="vc-vacio-icon">💖</div>
+            <p>¡Gracias por tu visita!</p>
+            <span>La mesa quedó libre. Si quieres volver a pedir, escanea de nuevo el código QR de tu mesa.</span>
+          </div>
+        )}
+
+        {estadoIngreso === "personas" && mesaPorOcupar && (
+          <form className="vc-estado-card vc-personas" onSubmit={confirmarPersonas}>
+            <span className="vc-badge-mesa">Mesa #{mesaPorOcupar.Numero_mesa}</span>
+            <h2 className="vc-estado-titulo">¿Cuántas personas hay en la mesa?</h2>
+            <input
+              type="number"
+              min="1"
+              max="20"
+              inputMode="numeric"
+              placeholder="Ej.: 4"
+              value={personas}
+              onChange={(e) => setPersonas(e.target.value)}
+              className="vc-personas-input"
+              required
+              autoFocus
+            />
+            <p className="vc-estado-total">Usaremos este dato solo para estimar el tiempo de atención.</p>
+            <button type="submit" className="vc-btn-enviar" disabled={ocupandoMesa}>
+              {ocupandoMesa ? "Un momento..." : "Ver menú y ordenar"}
+            </button>
+          </form>
+        )}
+      </div>
+    );
+  }
 
   /*
    * =========================================================
