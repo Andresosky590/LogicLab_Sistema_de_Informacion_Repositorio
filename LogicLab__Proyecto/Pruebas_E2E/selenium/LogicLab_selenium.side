@@ -30,7 +30,7 @@
     }, {
       "id": "92e6abbb-4828-4283-87fe-a7b6c5f53efc",
       "comment": "",
-      "command": "assertElementPresent",
+      "command": "assertElementNotPresent",
       "target": "xpath=//p[contains(.,'¿Eres cliente?')]",
       "targets": [],
       "value": ""
