@@ -98,10 +98,6 @@ function Login({ setUsuario }) {
           </form>
         </div>
 
-        <p className="login-card-sub" style={{ textAlign: "center", marginTop: "18px" }}>
-          <i className="bi bi-qr-code-scan"></i> ¿Eres cliente? Escanea el código QR de tu mesa para ver el menú y ordenar.
-        </p>
-
         <p className="login-footer">Restaurante Mangata</p>
       </div>
     </div>
