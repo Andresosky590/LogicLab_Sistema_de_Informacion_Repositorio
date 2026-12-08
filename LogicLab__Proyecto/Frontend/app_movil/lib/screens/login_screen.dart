@@ -45,6 +45,10 @@ class _LoginScreenState extends State<LoginScreen>
   String? _errorMensaje;
   bool _passwordVisible = false;
 
+  // El cliente entra con la cámara del celular (abre la web desde el QR).
+  // Botón oculto; el flujo queda intacto: para mostrarlo, cambiar a true.
+  static const bool _mostrarAccesoCliente = false;
+
   late final AnimationController _orbController;
 
   @override
@@ -99,9 +103,8 @@ class _LoginScreenState extends State<LoginScreen>
           return;
       }
 
-      Navigator.of(
-        context,
-      ).pushReplacement(MaterialPageRoute(builder: (_) => pantallaDestino));
+      Navigator.of(context)
+          .pushReplacement(MaterialPageRoute(builder: (_) => pantallaDestino));
     } catch (e) {
       setState(() {
         _errorMensaje = e.toString().replaceFirst("AuthException: ", "");
@@ -402,74 +405,77 @@ class _LoginScreenState extends State<LoginScreen>
                             ),
                           ),
                         ),
-                        const SizedBox(height: 18),
-                        Row(
-                          children: [
-                            Expanded(
-                              child: Divider(
-                                color: Colors.white.withValues(alpha: 0.12),
-                              ),
-                            ),
-                            Padding(
-                              padding: const EdgeInsets.symmetric(
-                                horizontal: 10,
-                              ),
-                              child: Text(
-                                "o",
-                                style: GoogleFonts.inter(
-                                  color: _inkDim,
-                                  fontSize: 11,
+
+                        if (_mostrarAccesoCliente) ...[
+                          const SizedBox(height: 18),
+                          Row(
+                            children: [
+                              Expanded(
+                                child: Divider(
+                                  color: Colors.white.withValues(alpha: 0.12),
                                 ),
                               ),
-                            ),
-                            Expanded(
-                              child: Divider(
-                                color: Colors.white.withValues(alpha: 0.12),
+                              Padding(
+                                padding: const EdgeInsets.symmetric(
+                                  horizontal: 10,
+                                ),
+                                child: Text(
+                                  "o",
+                                  style: GoogleFonts.inter(
+                                    color: _inkDim,
+                                    fontSize: 11,
+                                  ),
+                                ),
                               ),
-                            ),
-                          ],
-                        ),
-                        const SizedBox(height: 14),
+                              Expanded(
+                                child: Divider(
+                                  color: Colors.white.withValues(alpha: 0.12),
+                                ),
+                              ),
+                            ],
+                          ),
+                          const SizedBox(height: 14),
 
-                        // Flujo del cliente: sin cuenta, sin
-                        // contraseña — solo escanea el QR de su mesa.
-                        OutlinedButton.icon(
-                          onPressed: _escaneando ? null : _escanearQr,
-                          icon: _escaneando
-                              ? const SizedBox(
-                                  width: 16,
-                                  height: 16,
-                                  child: CircularProgressIndicator(
-                                    strokeWidth: 2,
+                          // Flujo del cliente (oculto): sin cuenta, sin
+                          // contraseña, solo escanea el QR de su mesa.
+                          OutlinedButton.icon(
+                            onPressed: _escaneando ? null : _escanearQr,
+                            icon: _escaneando
+                                ? const SizedBox(
+                                    width: 16,
+                                    height: 16,
+                                    child: CircularProgressIndicator(
+                                      strokeWidth: 2,
+                                      color: _neonRed,
+                                    ),
+                                  )
+                                : const Icon(
+                                    Icons.qr_code_scanner_rounded,
+                                    size: 18,
                                     color: _neonRed,
                                   ),
-                                )
-                              : const Icon(
-                                  Icons.qr_code_scanner_rounded,
-                                  size: 18,
-                                  color: _neonRed,
-                                ),
-                          label: Text(
-                            _escaneando
-                                ? "Leyendo código..."
-                                : "Escanear QR de mi mesa",
-                            style: GoogleFonts.inter(
-                              color: Colors.white,
-                              fontSize: 13,
-                              fontWeight: FontWeight.w600,
+                            label: Text(
+                              _escaneando
+                                  ? "Leyendo código..."
+                                  : "Escanear QR de mi mesa",
+                              style: GoogleFonts.inter(
+                                color: Colors.white,
+                                fontSize: 13,
+                                fontWeight: FontWeight.w600,
+                              ),
+                            ),
+                            style: OutlinedButton.styleFrom(
+                              side: BorderSide(
+                                color: _neonRed.withValues(alpha: 0.5),
+                              ),
+                              padding: const EdgeInsets.symmetric(vertical: 13),
+                              shape: RoundedRectangleBorder(
+                                borderRadius: BorderRadius.circular(14),
+                              ),
+                              minimumSize: const Size.fromHeight(0),
                             ),
                           ),
-                          style: OutlinedButton.styleFrom(
-                            side: BorderSide(
-                              color: _neonRed.withValues(alpha: 0.5),
-                            ),
-                            padding: const EdgeInsets.symmetric(vertical: 13),
-                            shape: RoundedRectangleBorder(
-                              borderRadius: BorderRadius.circular(14),
-                            ),
-                            minimumSize: const Size.fromHeight(0),
-                          ),
-                        ),
+                        ],
                       ],
                     ),
                   ),
