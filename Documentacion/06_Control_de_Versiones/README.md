@@ -13,3 +13,9 @@ Flujo de trabajo: los cambios se hacen en una rama temporal y entran por solicit
 
 - PR #2: corrección del defecto DEF-01 (rama backend)
 - PR #3: ingreso del cliente solo por código QR (rama frontend)
+- PR #4: se quita del login web el aviso para el cliente sobre el código QR (rama frontend)
+- PR #5: unión de backend a main (DEF-01, pruebas Jest)
+- PR #6: unión de frontend a main (ingreso del cliente por QR, login sin aviso QR)
+- PR #7: pruebas E2E con Playwright y Selenium IDE en LogicLab__Proyecto/Pruebas_E2E (rama main)
+- PR #8: se restaura PqrsfModel.js en main (OBS-01)
+- Release v1.0.1: instalador APK publicado en GitHub (Releases)
