@@ -4,6 +4,7 @@ import 'controllers/cliente_controller.dart';
 import 'models/mesa_model.dart';
 import 'screens/cliente_vista_general_screen.dart';
 import 'screens/login_screen.dart';
+import 'servidor.dart';
 
 void main() {
   runApp(const MangataApp());
@@ -53,6 +54,11 @@ class _PantallaInicialState extends State<_PantallaInicial> {
   }
 
   Future<void> _revisar() async {
+    // Antes de mostrar la primera pantalla se elige el servidor (AWS o,
+    // si no responde, Azure) y se deja revisando cada 30 segundos.
+    await Servidor.elegir();
+    Servidor.iniciarMonitoreo();
+
     final mesa = await _clienteController.obtenerSesionMesaGuardada();
     if (!mounted) return;
     setState(() {

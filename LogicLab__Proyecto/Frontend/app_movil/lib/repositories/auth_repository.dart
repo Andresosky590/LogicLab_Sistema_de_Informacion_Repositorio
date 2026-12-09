@@ -3,22 +3,21 @@ import '../models/tipo_documento_model.dart';
 import 'package:http/http.dart' as http;
 
 import '../models/usuario_model.dart';
+import '../servidor.dart';
 
 // ── IMPORTANTE ────────────────────────────────────────────────────────────
-// Esta es la URL base de tu backend. Cámbiala según dónde estés probando:
+// URL base del backend. Ya no es fija: la decide Servidor (lib/servidor.dart),
+// que usa el servidor principal (AWS) y pasa solo al de respaldo (Azure)
+// si el principal no responde. Las direcciones se fijan al compilar:
 //
-// - Emulador de Android:      http://10.0.2.2:5030
-//   (10.0.2.2 es cómo el emulador de Android le dice "localhost de mi PC")
-// - Celular físico (USB/WiFi): http://TU_IP_LOCAL:5030
-//   (ej. http://192.168.1.15:5030 — la IP de tu PC en la red, no "localhost")
-// - iOS simulator:             http://localhost:5030 (sí funciona directo)
+//   --dart-define=API_URL=http://44.217.81.12
+//   --dart-define=API_URL_RESPALDO=http://158.23.60.61
 //
-// Para saber tu IP local en Windows: abre cmd y corre "ipconfig",
-// busca "Dirección IPv4" de tu red WiFi.
-const String baseUrl = String.fromEnvironment(
-  'API_URL',
-  defaultValue: 'http://localhost:5030',
-);
+// Para probar en local siguen sirviendo las mismas direcciones de antes en
+// API_URL (emulador de Android: http://10.0.2.2:5030; celular físico:
+// http://TU_IP_LOCAL:5030, nunca "localhost").
+String get baseUrl => Servidor.actual;
+
 // ── IMPORTANTE (HU15 — QR de mesas) ─────────────────────────────────────
 // URL del FRONTEND WEB (Vite), no del backend — es lo que va codificado
 // dentro del QR que el cliente escanea con su celular. El puerto por
@@ -47,18 +46,29 @@ class AuthException implements Exception {
 class AuthRepository {
   // Devuelve el Usuario y el token si el login es correcto.
   // Lanza AuthException con el mensaje del backend si falla.
-  Future<(Usuario, String)> login(String email, String password) async {
+  Future<(Usuario, String)> login(
+    String email,
+    String password, {
+    bool reintento = false,
+  }) async {
     final url = Uri.parse("$baseUrl/api/usuarios/login");
 
     late http.Response response;
     try {
-      response = await http.post(
-        url,
-        headers: {"Content-Type": "application/json"},
-        body: jsonEncode({"email": email, "password": password}),
-      );
+      response = await http
+          .post(
+            url,
+            headers: {"Content-Type": "application/json"},
+            body: jsonEncode({"email": email, "password": password}),
+          )
+          .timeout(const Duration(seconds: 10));
     } catch (e) {
-      // Error de red (backend apagado, IP mal puesta, sin internet, etc.)
+      // Error de red (servidor caído, sin internet, etc.). Antes de rendirse
+      // se revisa si el otro servidor responde; si la app cambió de
+      // servidor, se intenta el login una vez más.
+      if (!reintento && await Servidor.elegir()) {
+        return login(email, password, reintento: true);
+      }
       throw AuthException(
         "No se pudo conectar con el servidor. Verifica tu conexión.",
       );
