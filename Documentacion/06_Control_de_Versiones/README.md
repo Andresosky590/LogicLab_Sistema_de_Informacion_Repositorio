@@ -19,3 +19,8 @@ Flujo de trabajo: los cambios se hacen en una rama temporal y entran por solicit
 - PR #7: pruebas E2E con Playwright y Selenium IDE en LogicLab__Proyecto/Pruebas_E2E (rama main)
 - PR #8: se restaura PqrsfModel.js en main (OBS-01)
 - Release v1.0.1: instalador APK publicado en GitHub (Releases)
+- PR #9: SEL-01 actualizado para el login sin aviso para el cliente (rama main)
+- PR #10 y #11: documentación del login sin aviso QR y Figura 39 del documento de pruebas (rama documentacion)
+- PR #12: la app móvil pasa sola al servidor de respaldo en Azure si AWS no responde (rama frontend)
+- PR #13: unión de frontend a main (cambio automático al servidor de respaldo)
+- Release v1.0.2: instalador APK con el cambio automático al servidor de respaldo, probado el 10 y 11/12/2026 con AWS apagado: conmutación (CR-01) y regreso de los datos a AWS (CR-02) del documento de pruebas
