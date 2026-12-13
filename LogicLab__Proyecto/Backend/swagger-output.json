@@ -1,19 +1,54 @@
 {
-  "swagger": "2.0",
   "info": {
     "title": "LogicLab API – Restaurante Mangata",
-    "description": "API REST del proyecto LogicLab",
-    "version": "1.0.0"
+    "description": "API REST del sistema LogicLab (v1.0.2). Para las rutas con candado: 1) ejecuta POST /api/usuarios/login, 2) copia el token de la respuesta, 3) pulsa \"Authorize\" y pégalo.",
+    "version": "1.0.2"
   },
-  "host": "localhost:5030",
-  "basePath": "/",
-  "schemes": [
-    "http"
+  "tags": [
+    {
+      "name": "Usuarios",
+      "description": "Login, registro, recuperación de contraseña y gestión de usuarios"
+    },
+    {
+      "name": "Mesas",
+      "description": "Mesas, estado y códigos QR"
+    },
+    {
+      "name": "Platos",
+      "description": "Platos, categorías e imágenes"
+    },
+    {
+      "name": "Pedidos",
+      "description": "Pedidos, ítems, pagos y reembolsos"
+    },
+    {
+      "name": "Métodos de pago",
+      "description": "Métodos de pago disponibles"
+    },
+    {
+      "name": "Notificaciones",
+      "description": "Avisos para mesero y cocina"
+    },
+    {
+      "name": "Menú del día",
+      "description": "Publicación del menú del día por secciones"
+    },
+    {
+      "name": "PQRSF",
+      "description": "Peticiones, quejas, reclamos, sugerencias y felicitaciones"
+    },
+    {
+      "name": "Reportes",
+      "description": "Reporte de ventas"
+    }
   ],
   "paths": {
     "/": {
       "get": {
-        "description": "",
+        "tags": [
+          "General"
+        ],
+        "description": "Pública, no requiere token.",
         "responses": {
           "200": {
             "description": "OK"
@@ -21,16 +56,201 @@
         }
       }
     },
+    "/api/usuarios/login": {
+      "post": {
+        "tags": [
+          "Usuarios"
+        ],
+        "description": "Pública, no requiere token.",
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "400": {
+            "description": "Bad Request"
+          },
+          "500": {
+            "description": "Internal Server Error"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "email": {
+                    "type": "string",
+                    "example": "any"
+                  },
+                  "password": {
+                    "type": "string",
+                    "example": "any"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/usuarios/solicitud-registro": {
+      "post": {
+        "tags": [
+          "Usuarios"
+        ],
+        "description": "Pública, no requiere token.",
+        "responses": {
+          "201": {
+            "description": "Created"
+          },
+          "400": {
+            "description": "Bad Request"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "nombre": {
+                    "type": "string",
+                    "example": "any"
+                  },
+                  "apellido": {
+                    "type": "string",
+                    "example": "any"
+                  },
+                  "email": {
+                    "type": "string",
+                    "example": "any"
+                  },
+                  "password": {
+                    "type": "string",
+                    "example": "any"
+                  },
+                  "tipoDocId": {
+                    "type": "string",
+                    "example": "any"
+                  },
+                  "numeroDocumento": {
+                    "type": "string",
+                    "example": "any"
+                  },
+                  "rolId": {
+                    "type": "string",
+                    "example": "any"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/tipos-documento": {
+      "get": {
+        "tags": [
+          "Usuarios"
+        ],
+        "description": "Pública, no requiere token.",
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "500": {
+            "description": "Internal Server Error"
+          }
+        }
+      }
+    },
+    "/api/usuarios/solicitar-codigo": {
+      "post": {
+        "tags": [
+          "Usuarios"
+        ],
+        "description": "Pública, no requiere token.",
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "400": {
+            "description": "Bad Request"
+          },
+          "500": {
+            "description": "Internal Server Error"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "email": {
+                    "type": "string",
+                    "example": "any"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/usuarios/restablecer-password": {
+      "post": {
+        "tags": [
+          "Usuarios"
+        ],
+        "description": "Pública, no requiere token.",
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "400": {
+            "description": "Bad Request"
+          },
+          "500": {
+            "description": "Internal Server Error"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "email": {
+                    "type": "string",
+                    "example": "any"
+                  },
+                  "codigo": {
+                    "type": "string",
+                    "example": "any"
+                  },
+                  "nuevaPassword": {
+                    "type": "string",
+                    "example": "any"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/usuarios/listar": {
       "get": {
-        "description": "",
-        "parameters": [
-          {
-            "name": "authorization",
-            "in": "header",
-            "type": "string"
-          }
+        "tags": [
+          "Usuarios"
         ],
+        "description": "Requiere token (Mesero, Cocinero o Administrador).",
         "responses": {
           "200": {
             "description": "OK"
@@ -44,23 +264,28 @@
           "500": {
             "description": "Internal Server Error"
           }
-        }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
       }
     },
     "/api/usuarios/consultar/{id}": {
       "get": {
-        "description": "",
+        "tags": [
+          "Usuarios"
+        ],
+        "description": "Requiere token (Mesero, Cocinero o Administrador).",
         "parameters": [
           {
             "name": "id",
             "in": "path",
             "required": true,
-            "type": "string"
-          },
-          {
-            "name": "authorization",
-            "in": "header",
-            "type": "string"
+            "schema": {
+              "type": "string"
+            }
           }
         ],
         "responses": {
@@ -79,193 +304,117 @@
           "500": {
             "description": "Internal Server Error"
           }
-        }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
       }
     },
     "/api/usuarios/registro": {
       "post": {
-        "description": "",
-        "parameters": [
-          {
-            "name": "body",
-            "in": "body",
-            "schema": {
-              "type": "object",
-              "properties": {
-                "nombre": {
-                  "example": "any"
-                },
-                "apellido": {
-                  "example": "any"
-                },
-                "email": {
-                  "example": "any"
-                },
-                "password": {
-                  "example": "any"
-                },
-                "tipoDocId": {
-                  "example": "any"
-                },
-                "rolId": {
-                  "example": "any"
-                }
-              }
-            }
-          }
+        "tags": [
+          "Usuarios"
         ],
+        "description": "Requiere token de un Administrador.",
         "responses": {
-          "200": {
-            "description": "OK"
-          },
           "201": {
             "description": "Created"
           },
           "400": {
             "description": "Bad Request"
           },
-          "500": {
-            "description": "Internal Server Error"
+          "401": {
+            "description": "Unauthorized"
+          },
+          "403": {
+            "description": "Forbidden"
           }
-        }
-      }
-    },
-    "/api/usuarios/login": {
-      "post": {
-        "description": "",
-        "parameters": [
-          {
-            "name": "body",
-            "in": "body",
-            "schema": {
-              "type": "object",
-              "properties": {
-                "email": {
-                  "example": "any"
-                },
-                "password": {
-                  "example": "any"
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "nombre": {
+                    "type": "string",
+                    "example": "any"
+                  },
+                  "apellido": {
+                    "type": "string",
+                    "example": "any"
+                  },
+                  "email": {
+                    "type": "string",
+                    "example": "any"
+                  },
+                  "password": {
+                    "type": "string",
+                    "example": "any"
+                  },
+                  "tipoDocId": {
+                    "type": "string",
+                    "example": "any"
+                  },
+                  "rolId": {
+                    "type": "string",
+                    "example": "any"
+                  }
                 }
               }
             }
           }
-        ],
-        "responses": {
-          "200": {
-            "description": "OK"
-          },
-          "400": {
-            "description": "Bad Request"
-          },
-          "500": {
-            "description": "Internal Server Error"
+        },
+        "security": [
+          {
+            "bearerAuth": []
           }
-        }
+        ]
       }
     },
-    "/api/usuarios/solicitar-codigo": {
-      "post": {
-        "description": "",
-        "parameters": [
-          {
-            "name": "body",
-            "in": "body",
-            "schema": {
-              "type": "object",
-              "properties": {
-                "email": {
-                  "example": "any"
-                }
-              }
-            }
-          }
+    "/api/usuarios/listar-todos": {
+      "get": {
+        "tags": [
+          "Usuarios"
         ],
+        "description": "Requiere token de un Administrador.",
         "responses": {
           "200": {
             "description": "OK"
           },
-          "400": {
-            "description": "Bad Request"
+          "401": {
+            "description": "Unauthorized"
+          },
+          "403": {
+            "description": "Forbidden"
           },
           "500": {
             "description": "Internal Server Error"
           }
-        }
-      }
-    },
-    "/api/usuarios/restablecer-password": {
-      "post": {
-        "description": "",
-        "parameters": [
+        },
+        "security": [
           {
-            "name": "body",
-            "in": "body",
-            "schema": {
-              "type": "object",
-              "properties": {
-                "email": {
-                  "example": "any"
-                },
-                "codigo": {
-                  "example": "any"
-                },
-                "nuevaPassword": {
-                  "example": "any"
-                }
-              }
-            }
+            "bearerAuth": []
           }
-        ],
-        "responses": {
-          "200": {
-            "description": "OK"
-          },
-          "400": {
-            "description": "Bad Request"
-          },
-          "500": {
-            "description": "Internal Server Error"
-          }
-        }
+        ]
       }
     },
     "/api/usuarios/actualizar/{id}": {
       "put": {
-        "description": "",
+        "tags": [
+          "Usuarios"
+        ],
+        "description": "Requiere token de un Administrador.",
         "parameters": [
           {
             "name": "id",
             "in": "path",
             "required": true,
-            "type": "string"
-          },
-          {
-            "name": "authorization",
-            "in": "header",
-            "type": "string"
-          },
-          {
-            "name": "body",
-            "in": "body",
             "schema": {
-              "type": "object",
-              "properties": {
-                "nombre": {
-                  "example": "any"
-                },
-                "apellido": {
-                  "example": "any"
-                },
-                "email": {
-                  "example": "any"
-                },
-                "password": {
-                  "example": "any"
-                },
-                "rolId": {
-                  "example": "any"
-                }
-              }
+              "type": "string"
             }
           }
         ],
@@ -281,29 +430,133 @@
           },
           "403": {
             "description": "Forbidden"
-          },
-          "500": {
-            "description": "Internal Server Error"
           }
-        }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "nombre": {
+                    "type": "string",
+                    "example": "any"
+                  },
+                  "apellido": {
+                    "type": "string",
+                    "example": "any"
+                  },
+                  "email": {
+                    "type": "string",
+                    "example": "any"
+                  },
+                  "password": {
+                    "type": "string",
+                    "example": "any"
+                  },
+                  "rolId": {
+                    "type": "string",
+                    "example": "any"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
       }
     },
     "/api/usuarios/eliminar/{id}": {
       "delete": {
-        "description": "",
+        "tags": [
+          "Usuarios"
+        ],
+        "description": "Requiere token de un Administrador.",
         "parameters": [
           {
             "name": "id",
             "in": "path",
             "required": true,
-            "type": "string"
-          },
-          {
-            "name": "authorization",
-            "in": "header",
-            "type": "string"
+            "schema": {
+              "type": "string"
+            }
           }
         ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "401": {
+            "description": "Unauthorized"
+          },
+          "403": {
+            "description": "Forbidden"
+          },
+          "404": {
+            "description": "Not Found"
+          },
+          "500": {
+            "description": "Internal Server Error"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      }
+    },
+    "/api/usuarios/reactivar/{id}": {
+      "put": {
+        "tags": [
+          "Usuarios"
+        ],
+        "description": "Requiere token de un Administrador.",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "401": {
+            "description": "Unauthorized"
+          },
+          "403": {
+            "description": "Forbidden"
+          },
+          "404": {
+            "description": "Not Found"
+          },
+          "500": {
+            "description": "Internal Server Error"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      }
+    },
+    "/api/usuarios/solicitudes": {
+      "get": {
+        "tags": [
+          "Usuarios"
+        ],
+        "description": "Requiere token de un Administrador.",
         "responses": {
           "200": {
             "description": "OK"
@@ -317,12 +570,91 @@
           "500": {
             "description": "Internal Server Error"
           }
-        }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      }
+    },
+    "/api/usuarios/solicitudes/{id}/aprobar": {
+      "put": {
+        "tags": [
+          "Usuarios"
+        ],
+        "description": "Requiere token de un Administrador.",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "400": {
+            "description": "Bad Request"
+          },
+          "401": {
+            "description": "Unauthorized"
+          },
+          "403": {
+            "description": "Forbidden"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      }
+    },
+    "/api/usuarios/solicitudes/{id}": {
+      "delete": {
+        "tags": [
+          "Usuarios"
+        ],
+        "description": "Requiere token de un Administrador.",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "401": {
+            "description": "Unauthorized"
+          },
+          "403": {
+            "description": "Forbidden"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
       }
     },
     "/api/mesas/listar": {
       "get": {
-        "description": "",
+        "tags": [
+          "Mesas"
+        ],
+        "description": "Pública, no requiere token.",
         "responses": {
           "200": {
             "description": "OK"
@@ -335,24 +667,17 @@
     },
     "/api/mesas/estado/{id}": {
       "put": {
-        "description": "",
+        "tags": [
+          "Mesas"
+        ],
+        "description": "Pública, no requiere token.",
         "parameters": [
           {
             "name": "id",
             "in": "path",
             "required": true,
-            "type": "string"
-          },
-          {
-            "name": "body",
-            "in": "body",
             "schema": {
-              "type": "object",
-              "properties": {
-                "estado": {
-                  "example": "any"
-                }
-              }
+              "type": "string"
             }
           }
         ],
@@ -366,19 +691,35 @@
           "500": {
             "description": "Internal Server Error"
           }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "estado": {
+                    "type": "string",
+                    "example": "any"
+                  },
+                  "personas": {
+                    "type": "string",
+                    "example": "any"
+                  }
+                }
+              }
+            }
+          }
         }
       }
     },
     "/api/mesas/admin/listar": {
       "get": {
-        "description": "",
-        "parameters": [
-          {
-            "name": "authorization",
-            "in": "header",
-            "type": "string"
-          }
+        "tags": [
+          "Mesas"
         ],
+        "description": "Requiere token (Mesero, Cocinero o Administrador).",
         "responses": {
           "200": {
             "description": "OK"
@@ -392,18 +733,55 @@
           "500": {
             "description": "Internal Server Error"
           }
-        }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      }
+    },
+    "/api/mesas/estado-detallado": {
+      "get": {
+        "tags": [
+          "Mesas"
+        ],
+        "description": "Requiere token (Mesero, Cocinero o Administrador).",
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "401": {
+            "description": "Unauthorized"
+          },
+          "403": {
+            "description": "Forbidden"
+          },
+          "500": {
+            "description": "Internal Server Error"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
       }
     },
     "/api/mesas/qr/{token}": {
       "get": {
-        "description": "",
+        "tags": [
+          "Mesas"
+        ],
+        "description": "Pública, no requiere token.",
         "parameters": [
           {
             "name": "token",
             "in": "path",
             "required": true,
-            "type": "string"
+            "schema": {
+              "type": "string"
+            }
           }
         ],
         "responses": {
@@ -421,18 +799,18 @@
     },
     "/api/mesas/{id}/regenerar-qr": {
       "put": {
-        "description": "",
+        "tags": [
+          "Mesas"
+        ],
+        "description": "Requiere token (Mesero, Cocinero o Administrador).",
         "parameters": [
           {
             "name": "id",
             "in": "path",
             "required": true,
-            "type": "string"
-          },
-          {
-            "name": "authorization",
-            "in": "header",
-            "type": "string"
+            "schema": {
+              "type": "string"
+            }
           }
         ],
         "responses": {
@@ -451,19 +829,20 @@
           "500": {
             "description": "Internal Server Error"
           }
-        }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
       }
     },
-    "/api/platos/listar": {
+    "/api/notificaciones": {
       "get": {
-        "description": "",
-        "parameters": [
-          {
-            "name": "authorization",
-            "in": "header",
-            "type": "string"
-          }
+        "tags": [
+          "Notificaciones"
         ],
+        "description": "Requiere token (Mesero, Cocinero o Administrador).",
         "responses": {
           "200": {
             "description": "OK"
@@ -477,63 +856,121 @@
           "500": {
             "description": "Internal Server Error"
           }
-        }
-      }
-    },
-    "/api/categorias/listar": {
-      "get": {
-        "description": "",
-        "parameters": [
+        },
+        "security": [
           {
-            "name": "authorization",
-            "in": "header",
-            "type": "string"
+            "bearerAuth": []
           }
-        ],
-        "responses": {
-          "200": {
-            "description": "OK"
-          },
-          "401": {
-            "description": "Unauthorized"
-          },
-          "403": {
-            "description": "Forbidden"
-          },
-          "500": {
-            "description": "Internal Server Error"
-          }
-        }
+        ]
       }
     },
-    "/api/platos/actualizar/{id}": {
+    "/api/notificaciones/{id}/atender": {
       "put": {
-        "description": "",
+        "tags": [
+          "Notificaciones"
+        ],
+        "description": "Requiere token (Mesero, Cocinero o Administrador).",
         "parameters": [
           {
             "name": "id",
             "in": "path",
             "required": true,
-            "type": "string"
-          },
-          {
-            "name": "authorization",
-            "in": "header",
-            "type": "string"
-          },
-          {
-            "name": "body",
-            "in": "body",
             "schema": {
-              "type": "object",
-              "properties": {
-                "descripcion": {
-                  "example": "any"
-                },
-                "precio": {
-                  "example": "any"
-                }
-              }
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "401": {
+            "description": "Unauthorized"
+          },
+          "403": {
+            "description": "Forbidden"
+          },
+          "404": {
+            "description": "Not Found"
+          },
+          "500": {
+            "description": "Internal Server Error"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      }
+    },
+    "/api/platos/listar": {
+      "get": {
+        "tags": [
+          "Platos"
+        ],
+        "description": "Requiere token (Mesero, Cocinero o Administrador).",
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "401": {
+            "description": "Unauthorized"
+          },
+          "403": {
+            "description": "Forbidden"
+          },
+          "500": {
+            "description": "Internal Server Error"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      }
+    },
+    "/api/categorias/listar": {
+      "get": {
+        "tags": [
+          "Platos"
+        ],
+        "description": "Requiere token (Mesero, Cocinero o Administrador).",
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "401": {
+            "description": "Unauthorized"
+          },
+          "403": {
+            "description": "Forbidden"
+          },
+          "500": {
+            "description": "Internal Server Error"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      }
+    },
+    "/api/platos/actualizar/{id}": {
+      "put": {
+        "tags": [
+          "Platos"
+        ],
+        "description": "Requiere token de un Administrador.",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
             }
           }
         ],
@@ -553,47 +990,41 @@
           "500": {
             "description": "Internal Server Error"
           }
-        }
-      }
-    },
-    "/api/platos/agregar": {
-      "post": {
-        "description": "",
-        "parameters": [
-          {
-            "name": "authorization",
-            "in": "header",
-            "type": "string"
-          },
-          {
-            "name": "body",
-            "in": "body",
-            "schema": {
-              "type": "object",
-              "properties": {
-                "nombre": {
-                  "example": "any"
-                },
-                "descripcion": {
-                  "example": "any"
-                },
-                "precio": {
-                  "example": "any"
-                },
-                "id_Categoria": {
-                  "example": "any"
-                },
-                "disponible": {
-                  "example": "any"
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "descripcion": {
+                    "type": "string",
+                    "example": "any"
+                  },
+                  "precio": {
+                    "type": "string",
+                    "example": "any"
+                  }
                 }
               }
             }
           }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      }
+    },
+    "/api/platos/agregar": {
+      "post": {
+        "tags": [
+          "Platos"
         ],
+        "description": "Requiere token de un Administrador.",
         "responses": {
-          "200": {
-            "description": "OK"
-          },
           "201": {
             "description": "Created"
           },
@@ -609,23 +1040,60 @@
           "500": {
             "description": "Internal Server Error"
           }
-        }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "nombre": {
+                    "type": "string",
+                    "example": "any"
+                  },
+                  "descripcion": {
+                    "type": "string",
+                    "example": "any"
+                  },
+                  "precio": {
+                    "type": "string",
+                    "example": "any"
+                  },
+                  "id_Categoria": {
+                    "type": "string",
+                    "example": "any"
+                  },
+                  "disponible": {
+                    "type": "string",
+                    "example": "any"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
       }
     },
     "/api/platos/eliminar/{id}": {
       "delete": {
-        "description": "",
+        "tags": [
+          "Platos"
+        ],
+        "description": "Requiere token de un Administrador.",
         "parameters": [
           {
             "name": "id",
             "in": "path",
             "required": true,
-            "type": "string"
-          },
-          {
-            "name": "authorization",
-            "in": "header",
-            "type": "string"
+            "schema": {
+              "type": "string"
+            }
           }
         ],
         "responses": {
@@ -641,34 +1109,27 @@
           "500": {
             "description": "Internal Server Error"
           }
-        }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
       }
     },
     "/api/platos/disponibilidad/{id}": {
       "put": {
-        "description": "",
+        "tags": [
+          "Platos"
+        ],
+        "description": "Requiere token de un Administrador.",
         "parameters": [
           {
             "name": "id",
             "in": "path",
             "required": true,
-            "type": "string"
-          },
-          {
-            "name": "authorization",
-            "in": "header",
-            "type": "string"
-          },
-          {
-            "name": "body",
-            "in": "body",
             "schema": {
-              "type": "object",
-              "properties": {
-                "disponible": {
-                  "example": "any"
-                }
-              }
+              "type": "string"
             }
           }
         ],
@@ -688,23 +1149,44 @@
           "500": {
             "description": "Internal Server Error"
           }
-        }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "disponible": {
+                    "type": "string",
+                    "example": "any"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
       }
     },
     "/api/platos/{id}/imagen": {
       "post": {
-        "description": "",
+        "tags": [
+          "Platos"
+        ],
+        "description": "Requiere token de un Administrador.",
         "parameters": [
           {
             "name": "id",
             "in": "path",
             "required": true,
-            "type": "string"
-          },
-          {
-            "name": "authorization",
-            "in": "header",
-            "type": "string"
+            "schema": {
+              "type": "string"
+            }
           }
         ],
         "responses": {
@@ -723,19 +1205,36 @@
           "500": {
             "description": "Internal Server Error"
           }
-        }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "multipart/form-data": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "imagen": {
+                    "type": "string",
+                    "format": "binary"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
       }
     },
     "/api/pedidos/listar": {
       "get": {
-        "description": "",
-        "parameters": [
-          {
-            "name": "authorization",
-            "in": "header",
-            "type": "string"
-          }
+        "tags": [
+          "Pedidos"
         ],
+        "description": "Requiere token (Mesero, Cocinero o Administrador).",
         "responses": {
           "200": {
             "description": "OK"
@@ -749,23 +1248,28 @@
           "500": {
             "description": "Internal Server Error"
           }
-        }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
       }
     },
-    "/api/pedidos/estado/{estado}": {
-      "get": {
-        "description": "",
+    "/api/pedidos/estado/{id}": {
+      "put": {
+        "tags": [
+          "Pedidos"
+        ],
+        "description": "Requiere token (Mesero, Cocinero o Administrador).",
         "parameters": [
           {
-            "name": "estado",
+            "name": "id",
             "in": "path",
             "required": true,
-            "type": "string"
-          },
-          {
-            "name": "authorization",
-            "in": "header",
-            "type": "string"
+            "schema": {
+              "type": "string"
+            }
           }
         ],
         "responses": {
@@ -784,18 +1288,44 @@
           "500": {
             "description": "Internal Server Error"
           }
-        }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "estado": {
+                    "type": "string",
+                    "example": "any"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
       }
     },
     "/api/pedidos/mesa/{numero}": {
       "get": {
-        "description": "",
+        "tags": [
+          "Pedidos"
+        ],
+        "description": "Pública, no requiere token.",
         "parameters": [
           {
             "name": "numero",
             "in": "path",
             "required": true,
-            "type": "string"
+            "schema": {
+              "type": "string"
+            }
           }
         ],
         "responses": {
@@ -810,39 +1340,11 @@
     },
     "/api/pedidos/crear": {
       "post": {
-        "description": "",
-        "parameters": [
-          {
-            "name": "authorization",
-            "in": "header",
-            "type": "string"
-          },
-          {
-            "name": "body",
-            "in": "body",
-            "schema": {
-              "type": "object",
-              "properties": {
-                "idMesa": {
-                  "example": "any"
-                },
-                "totalPagar": {
-                  "example": "any"
-                },
-                "items": {
-                  "example": "any"
-                },
-                "idMetodoPago": {
-                  "example": "any"
-                }
-              }
-            }
-          }
+        "tags": [
+          "Pedidos"
         ],
+        "description": "Token opcional: la usa el cliente desde la mesa (sin cuenta) o el mesero con su token.",
         "responses": {
-          "200": {
-            "description": "OK"
-          },
           "201": {
             "description": "Created"
           },
@@ -852,34 +1354,56 @@
           "500": {
             "description": "Internal Server Error"
           }
-        }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "idMesa": {
+                    "type": "string",
+                    "example": "any"
+                  },
+                  "totalPagar": {
+                    "type": "string",
+                    "example": "any"
+                  },
+                  "items": {
+                    "type": "string",
+                    "example": "any"
+                  },
+                  "idMetodoPago": {
+                    "type": "string",
+                    "example": "any"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {},
+          {
+            "bearerAuth": []
+          }
+        ]
       }
     },
     "/api/pedidos/asignar/{id}": {
       "put": {
-        "description": "",
+        "tags": [
+          "Pedidos"
+        ],
+        "description": "Requiere token (Mesero, Cocinero o Administrador).",
         "parameters": [
           {
             "name": "id",
             "in": "path",
             "required": true,
-            "type": "string"
-          },
-          {
-            "name": "authorization",
-            "in": "header",
-            "type": "string"
-          },
-          {
-            "name": "body",
-            "in": "body",
             "schema": {
-              "type": "object",
-              "properties": {
-                "idUsuario": {
-                  "example": "any"
-                }
-              }
+              "type": "string"
             }
           }
         ],
@@ -899,37 +1423,49 @@
           "404": {
             "description": "Not Found"
           },
+          "409": {
+            "description": "Conflict"
+          },
           "500": {
             "description": "Internal Server Error"
           }
-        }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "idUsuario": {
+                    "type": "string",
+                    "example": "any"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
       }
     },
     "/api/pedidos/cancelar/{id}": {
       "put": {
-        "description": "",
+        "tags": [
+          "Pedidos"
+        ],
+        "description": "Token opcional: la usa el cliente desde la mesa (sin cuenta) o el mesero con su token.",
         "parameters": [
           {
             "name": "id",
             "in": "path",
             "required": true,
-            "type": "string"
-          },
-          {
-            "name": "authorization",
-            "in": "header",
-            "type": "string"
-          },
-          {
-            "name": "body",
-            "in": "body",
             "schema": {
-              "type": "object",
-              "properties": {
-                "motivo": {
-                  "example": "any"
-                }
-              }
+              "type": "string"
             }
           }
         ],
@@ -946,34 +1482,44 @@
           "500": {
             "description": "Internal Server Error"
           }
-        }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "motivo": {
+                    "type": "string",
+                    "example": "any"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {},
+          {
+            "bearerAuth": []
+          }
+        ]
       }
     },
     "/api/pedidos/modificar/{id}": {
       "put": {
-        "description": "",
+        "tags": [
+          "Pedidos"
+        ],
+        "description": "Token opcional: la usa el cliente desde la mesa (sin cuenta) o el mesero con su token.",
         "parameters": [
           {
             "name": "id",
             "in": "path",
             "required": true,
-            "type": "string"
-          },
-          {
-            "name": "authorization",
-            "in": "header",
-            "type": "string"
-          },
-          {
-            "name": "body",
-            "in": "body",
             "schema": {
-              "type": "object",
-              "properties": {
-                "items": {
-                  "example": "any"
-                }
-              }
+              "type": "string"
             }
           }
         ],
@@ -990,56 +1536,48 @@
           "500": {
             "description": "Internal Server Error"
           }
-        }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "items": {
+                    "type": "string",
+                    "example": "any"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {},
+          {
+            "bearerAuth": []
+          }
+        ]
       }
     },
     "/api/pedidos/{id}/items": {
       "post": {
-        "description": "",
+        "tags": [
+          "Pedidos"
+        ],
+        "description": "Token opcional: la usa el cliente desde la mesa (sin cuenta) o el mesero con su token.",
         "parameters": [
           {
             "name": "id",
             "in": "path",
             "required": true,
-            "type": "string"
-          },
-          {
-            "name": "authorization",
-            "in": "header",
-            "type": "string"
-          },
-          {
-            "name": "body",
-            "in": "body",
             "schema": {
-              "type": "object",
-              "properties": {
-                "idPlato": {
-                  "example": "any"
-                },
-                "nombrePlato": {
-                  "example": "any"
-                },
-                "cantidadPedido": {
-                  "example": "any"
-                },
-                "notasEspeciales": {
-                  "example": "any"
-                },
-                "precioFinal": {
-                  "example": "any"
-                },
-                "idCategoria": {
-                  "example": "any"
-                }
-              }
+              "type": "string"
             }
           }
         ],
         "responses": {
-          "200": {
-            "description": "OK"
-          },
           "201": {
             "description": "Created"
           },
@@ -1049,29 +1587,73 @@
           "500": {
             "description": "Internal Server Error"
           }
-        }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "idPlato": {
+                    "type": "string",
+                    "example": "any"
+                  },
+                  "nombrePlato": {
+                    "type": "string",
+                    "example": "any"
+                  },
+                  "cantidadPedido": {
+                    "type": "string",
+                    "example": "any"
+                  },
+                  "notasEspeciales": {
+                    "type": "string",
+                    "example": "any"
+                  },
+                  "precioFinal": {
+                    "type": "string",
+                    "example": "any"
+                  },
+                  "idCategoria": {
+                    "type": "string",
+                    "example": "any"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {},
+          {
+            "bearerAuth": []
+          }
+        ]
       }
     },
     "/api/pedidos/{id}/items/{idDetalle}": {
       "delete": {
-        "description": "",
+        "tags": [
+          "Pedidos"
+        ],
+        "description": "Token opcional: la usa el cliente desde la mesa (sin cuenta) o el mesero con su token.",
         "parameters": [
           {
             "name": "id",
             "in": "path",
             "required": true,
-            "type": "string"
+            "schema": {
+              "type": "string"
+            }
           },
           {
             "name": "idDetalle",
             "in": "path",
             "required": true,
-            "type": "string"
-          },
-          {
-            "name": "authorization",
-            "in": "header",
-            "type": "string"
+            "schema": {
+              "type": "string"
+            }
           }
         ],
         "responses": {
@@ -1084,41 +1666,34 @@
           "500": {
             "description": "Internal Server Error"
           }
-        }
+        },
+        "security": [
+          {},
+          {
+            "bearerAuth": []
+          }
+        ]
       },
       "put": {
-        "description": "",
+        "tags": [
+          "Pedidos"
+        ],
+        "description": "Token opcional: la usa el cliente desde la mesa (sin cuenta) o el mesero con su token.",
         "parameters": [
           {
             "name": "id",
             "in": "path",
             "required": true,
-            "type": "string"
+            "schema": {
+              "type": "string"
+            }
           },
           {
             "name": "idDetalle",
             "in": "path",
             "required": true,
-            "type": "string"
-          },
-          {
-            "name": "authorization",
-            "in": "header",
-            "type": "string"
-          },
-          {
-            "name": "body",
-            "in": "body",
             "schema": {
-              "type": "object",
-              "properties": {
-                "cantidadPedido": {
-                  "example": "any"
-                },
-                "precioFinal": {
-                  "example": "any"
-                }
-              }
+              "type": "string"
             }
           }
         ],
@@ -1135,34 +1710,48 @@
           "500": {
             "description": "Internal Server Error"
           }
-        }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "cantidadPedido": {
+                    "type": "string",
+                    "example": "any"
+                  },
+                  "precioFinal": {
+                    "type": "string",
+                    "example": "any"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {},
+          {
+            "bearerAuth": []
+          }
+        ]
       }
     },
     "/api/pedidos/cuenta/{id}": {
       "put": {
-        "description": "",
+        "tags": [
+          "Pedidos"
+        ],
+        "description": "Requiere token (Mesero, Cocinero o Administrador).",
         "parameters": [
           {
             "name": "id",
             "in": "path",
             "required": true,
-            "type": "string"
-          },
-          {
-            "name": "authorization",
-            "in": "header",
-            "type": "string"
-          },
-          {
-            "name": "body",
-            "in": "body",
             "schema": {
-              "type": "object",
-              "properties": {
-                "metodoPago": {
-                  "example": "any"
-                }
-              }
+              "type": "string"
             }
           }
         ],
@@ -1182,34 +1771,43 @@
           "500": {
             "description": "Internal Server Error"
           }
-        }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "metodoPago": {
+                    "type": "string",
+                    "example": "any"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
       }
     },
     "/api/pedidos/pago-presencial/{id}": {
       "put": {
-        "description": "",
+        "tags": [
+          "Pedidos"
+        ],
+        "description": "Requiere token (Mesero, Cocinero o Administrador).",
         "parameters": [
           {
             "name": "id",
             "in": "path",
             "required": true,
-            "type": "string"
-          },
-          {
-            "name": "authorization",
-            "in": "header",
-            "type": "string"
-          },
-          {
-            "name": "body",
-            "in": "body",
             "schema": {
-              "type": "object",
-              "properties": {
-                "metodoPago": {
-                  "example": "any"
-                }
-              }
+              "type": "string"
             }
           }
         ],
@@ -1229,40 +1827,49 @@
           "404": {
             "description": "Not Found"
           },
+          "409": {
+            "description": "Conflict"
+          },
           "500": {
             "description": "Internal Server Error"
           }
-        }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "metodoPago": {
+                    "type": "string",
+                    "example": "any"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
       }
     },
     "/api/pedidos/simular-pago/{id}": {
       "put": {
-        "description": "",
+        "tags": [
+          "Pedidos"
+        ],
+        "description": "Token opcional: la usa el cliente desde la mesa (sin cuenta) o el mesero con su token.",
         "parameters": [
           {
             "name": "id",
             "in": "path",
             "required": true,
-            "type": "string"
-          },
-          {
-            "name": "authorization",
-            "in": "header",
-            "type": "string"
-          },
-          {
-            "name": "body",
-            "in": "body",
             "schema": {
-              "type": "object",
-              "properties": {
-                "idMetodoPago": {
-                  "example": "any"
-                },
-                "datos": {
-                  "example": "any"
-                }
-              }
+              "type": "string"
             }
           }
         ],
@@ -1279,23 +1886,49 @@
           "500": {
             "description": "Internal Server Error"
           }
-        }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "idMetodoPago": {
+                    "type": "string",
+                    "example": "any"
+                  },
+                  "datos": {
+                    "type": "string",
+                    "example": "any"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {},
+          {
+            "bearerAuth": []
+          }
+        ]
       }
     },
     "/api/pedidos/reembolso/{id}": {
       "put": {
-        "description": "",
+        "tags": [
+          "Pedidos"
+        ],
+        "description": "Requiere token (Mesero, Cocinero o Administrador).",
         "parameters": [
           {
             "name": "id",
             "in": "path",
             "required": true,
-            "type": "string"
-          },
-          {
-            "name": "authorization",
-            "in": "header",
-            "type": "string"
+            "schema": {
+              "type": "string"
+            }
           }
         ],
         "responses": {
@@ -1314,12 +1947,20 @@
           "500": {
             "description": "Internal Server Error"
           }
-        }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
       }
     },
     "/api/metodo-pago/online": {
       "get": {
-        "description": "",
+        "tags": [
+          "Métodos de pago"
+        ],
+        "description": "Pública, no requiere token.",
         "responses": {
           "200": {
             "description": "OK"
@@ -1332,14 +1973,10 @@
     },
     "/api/metodo-pago/listar": {
       "get": {
-        "description": "",
-        "parameters": [
-          {
-            "name": "authorization",
-            "in": "header",
-            "type": "string"
-          }
+        "tags": [
+          "Métodos de pago"
         ],
+        "description": "Requiere token (Mesero, Cocinero o Administrador).",
         "responses": {
           "200": {
             "description": "OK"
@@ -1353,29 +1990,27 @@
           "500": {
             "description": "Internal Server Error"
           }
-        }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
       }
     },
-    "/api/pedidos/estado/{id}": {
-      "put": {
-        "description": "",
+    "/api/pedidos/estado/{estado}": {
+      "get": {
+        "tags": [
+          "Pedidos"
+        ],
+        "description": "Requiere token (Mesero, Cocinero o Administrador).",
         "parameters": [
           {
-            "name": "id",
+            "name": "estado",
             "in": "path",
             "required": true,
-            "type": "string"
-          },
-          {
-            "name": "body",
-            "in": "body",
             "schema": {
-              "type": "object",
-              "properties": {
-                "estado": {
-                  "example": "any"
-                }
-              }
+              "type": "string"
             }
           }
         ],
@@ -1386,26 +2021,37 @@
           "400": {
             "description": "Bad Request"
           },
+          "401": {
+            "description": "Unauthorized"
+          },
+          "403": {
+            "description": "Forbidden"
+          },
           "500": {
             "description": "Internal Server Error"
           }
-        }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
       }
     },
     "/api/pedidos/mesero/{idUsuario}": {
       "get": {
-        "description": "",
+        "tags": [
+          "Pedidos"
+        ],
+        "description": "Requiere token (Mesero, Cocinero o Administrador).",
         "parameters": [
           {
             "name": "idUsuario",
             "in": "path",
             "required": true,
-            "type": "string"
-          },
-          {
-            "name": "authorization",
-            "in": "header",
-            "type": "string"
+            "schema": {
+              "type": "string"
+            }
           }
         ],
         "responses": {
@@ -1421,23 +2067,28 @@
           "500": {
             "description": "Internal Server Error"
           }
-        }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
       }
     },
     "/api/pedidos/{id}/detalles": {
       "get": {
-        "description": "",
+        "tags": [
+          "Pedidos"
+        ],
+        "description": "Requiere token (Mesero, Cocinero o Administrador).",
         "parameters": [
           {
             "name": "id",
             "in": "path",
             "required": true,
-            "type": "string"
-          },
-          {
-            "name": "authorization",
-            "in": "header",
-            "type": "string"
+            "schema": {
+              "type": "string"
+            }
           }
         ],
         "responses": {
@@ -1453,22 +2104,27 @@
           "500": {
             "description": "Internal Server Error"
           }
-        }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
       }
     },
     "/api/reportes/ventas": {
       "get": {
-        "description": "",
+        "tags": [
+          "Reportes"
+        ],
+        "description": "Requiere token (Mesero, Cocinero o Administrador).",
         "parameters": [
-          {
-            "name": "authorization",
-            "in": "header",
-            "type": "string"
-          },
           {
             "name": "periodo",
             "in": "query",
-            "type": "string"
+            "schema": {
+              "type": "string"
+            }
           }
         ],
         "responses": {
@@ -1484,12 +2140,20 @@
           "500": {
             "description": "Internal Server Error"
           }
-        }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
       }
     },
     "/api/pqrsf/tipos": {
       "get": {
-        "description": "",
+        "tags": [
+          "PQRSF"
+        ],
+        "description": "Pública, no requiere token.",
         "responses": {
           "200": {
             "description": "OK"
@@ -1502,31 +2166,11 @@
     },
     "/api/pqrsf/crear": {
       "post": {
-        "description": "",
-        "parameters": [
-          {
-            "name": "body",
-            "in": "body",
-            "schema": {
-              "type": "object",
-              "properties": {
-                "id_TipoPQRSF": {
-                  "example": "any"
-                },
-                "nombre": {
-                  "example": "any"
-                },
-                "mensaje": {
-                  "example": "any"
-                }
-              }
-            }
-          }
+        "tags": [
+          "PQRSF"
         ],
+        "description": "Pública, no requiere token.",
         "responses": {
-          "200": {
-            "description": "OK"
-          },
           "201": {
             "description": "Created"
           },
@@ -1536,19 +2180,39 @@
           "500": {
             "description": "Internal Server Error"
           }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "id_TipoPQRSF": {
+                    "type": "string",
+                    "example": "any"
+                  },
+                  "nombre": {
+                    "type": "string",
+                    "example": "any"
+                  },
+                  "mensaje": {
+                    "type": "string",
+                    "example": "any"
+                  }
+                }
+              }
+            }
+          }
         }
       }
     },
     "/api/pqrsf/listar": {
       "get": {
-        "description": "",
-        "parameters": [
-          {
-            "name": "authorization",
-            "in": "header",
-            "type": "string"
-          }
+        "tags": [
+          "PQRSF"
         ],
+        "description": "Requiere token (Mesero, Cocinero o Administrador).",
         "responses": {
           "200": {
             "description": "OK"
@@ -1562,12 +2226,20 @@
           "500": {
             "description": "Internal Server Error"
           }
-        }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
       }
     },
     "/api/menu-dia/hoy": {
       "get": {
-        "description": "",
+        "tags": [
+          "Menú del día"
+        ],
+        "description": "Pública, no requiere token.",
         "responses": {
           "200": {
             "description": "OK"
@@ -1580,33 +2252,11 @@
     },
     "/api/menu-dia/publicar": {
       "post": {
-        "description": "",
-        "parameters": [
-          {
-            "name": "authorization",
-            "in": "header",
-            "type": "string"
-          },
-          {
-            "name": "body",
-            "in": "body",
-            "schema": {
-              "type": "object",
-              "properties": {
-                "precio": {
-                  "example": "any"
-                },
-                "items": {
-                  "example": "any"
-                }
-              }
-            }
-          }
+        "tags": [
+          "Menú del día"
         ],
+        "description": "Requiere token de un Administrador.",
         "responses": {
-          "200": {
-            "description": "OK"
-          },
           "201": {
             "description": "Created"
           },
@@ -1622,19 +2272,36 @@
           "500": {
             "description": "Internal Server Error"
           }
-        }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "secciones": {
+                    "type": "string",
+                    "example": "any"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
       }
     },
     "/api/menu-dia/desactivar": {
       "put": {
-        "description": "",
-        "parameters": [
-          {
-            "name": "authorization",
-            "in": "header",
-            "type": "string"
-          }
+        "tags": [
+          "Menú del día"
         ],
+        "description": "Requiere token de un Administrador.",
         "responses": {
           "200": {
             "description": "OK"
@@ -1648,8 +2315,29 @@
           "500": {
             "description": "Internal Server Error"
           }
-        }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
       }
     }
-  }
+  },
+  "servers": [
+    {
+      "url": "http://localhost:5030",
+      "description": "Local (desarrollo)"
+    }
+  ],
+  "components": {
+    "securitySchemes": {
+      "bearerAuth": {
+        "type": "http",
+        "scheme": "bearer",
+        "bearerFormat": "JWT"
+      }
+    }
+  },
+  "openapi": "3.0.0"
 }
